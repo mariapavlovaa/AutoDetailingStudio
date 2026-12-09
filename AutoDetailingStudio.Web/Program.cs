@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Localization;
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ??
+string connectionString = builder.Configuration.GetConnectionString("SqlConnection") ??
                           throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 
