@@ -1,0 +1,103 @@
+﻿@page
+@model LogoutModel
+
+@{
+    ViewData["Title"] = "Log out";
+    bool isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+}
+
+<section class="form-page auth-page">
+
+    <div class="page-header">
+
+        <div class="membership-icon">
+            <i class="bi bi-box-arrow-right"></i>
+        </div>
+
+        <span class="page-eyebrow">
+            Auto Detailing Studio
+        </span>
+
+        <h1>See You <span>Soon</span></h1>
+
+        <p>Thank you for choosing Auto Detailing Studio.</p>
+
+    </div>
+
+    <div class="form-card text-center">
+
+        @if (isAuthenticated)
+        {
+            <h2 class="card-title mb-3">
+                Ready to Sign Out?
+            </h2>
+
+            <p class="details-description">
+                Are you sure you want to sign out of your account?
+            </p>
+
+            <form asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+                  method="post">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+
+                    <i class="bi bi-box-arrow-right"></i>
+                    Sign Out
+
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Home
+
+                </a>
+
+            </div>
+        }
+        else
+        {
+            <h2 class="card-title mb-3">
+                Successfully Signed Out
+            </h2>
+
+            <p class="details-description">
+                You have successfully signed out of your account.
+                We look forward to seeing you again.
+            </p>
+
+            <a asp-area="Identity"
+               asp-page="/Account/Login"
+               class="btn btn-primary w-100">
+
+                <i class="bi bi-box-arrow-in-right"></i>
+                Sign In Again
+
+            </a>
+
+            <div class="auth-footer">
+
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Back to Home
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</section>

@@ -713,6 +713,86 @@ h1, h2, h3, h4, h5, h6 {
     }
 }
 
+
+/* ========================================
+   16. FORMS AND FORM PAGES
+   ======================================== */
+
+.form-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.form-page .page-header {
+    margin-bottom: 35px;
+}
+
+.form-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 35px;
+}
+
+.form-card textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+}
+
+.form-actions .btn i {
+    margin-right: 6px;
+}
+
+.field-validation-error {
+    display: block;
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+.input-validation-error {
+    border-color: #ff7585;
+}
+
+.validation-summary-errors {
+    margin-bottom: 20px;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    border-color: var(--border-color);
+    opacity: 1;
+    -webkit-text-fill-color: var(--text-secondary);
+}
+
+.form-floating > label {
+    color: var(--text-secondary);
+}
+
+@media (max-width: 576px) {
+    .form-card {
+        padding: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
 /* ========================================
    17. MEMBERSHIP CARDS
    ======================================== */
@@ -1084,5 +1164,116 @@ input[type="datetime-local"] {
 @media (max-width: 576px) {
     .auth-page .form-card {
         padding: 22px;
+    }
+}
+
+
+.account-section-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.account-section-header h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.account-section-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+/* ========================================
+   25. ACCOUNT MANAGEMENT
+   ======================================== */
+
+.account-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.account-sidebar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.account-sidebar-title {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.account-sidebar .nav {
+    gap: 8px;
+}
+
+.account-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-secondary);
+    padding: 12px 15px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.account-sidebar .nav-link:hover {
+    color: var(--accent);
+    background: rgba(165, 43, 196, 0.1);
+}
+
+.account-sidebar .nav-pills .nav-link.active {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.account-sidebar .nav-link i {
+    font-size: 1.1rem;
+}
+
+.account-content {
+    min-height: 350px;
+}
+
+.account-content a:not(.btn) {
+    color: var(--accent);
+}
+
+.account-section-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.account-section-header h3 {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.account-section-header p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+    .account-sidebar {
+        padding: 15px;
+    }
+
+    .account-content {
+        min-height: auto;
     }
 }
