@@ -1,121 +1,1088 @@
+/* ========================================
+   1. GLOBAL VARIABLES
+   ======================================== */
+
+:root {
+    --bg-primary: #0b0b10;
+    --bg-secondary: #14141c;
+    --bg-card: #1b1923;
+
+    --primary: #a52bc4;
+    --primary-hover: #bd38dc;
+    --accent: #d04ce8;
+
+    --text-primary: #f5f5f5;
+    --text-secondary: #a1a1aa;
+
+    --border-color: #302936;
+
+    --radius: 8px;
+    --transition: 0.25s ease;
+}
+
+/* ========================================
+   2. GLOBAL STYLES
+   ======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
 html {
-    font-size: 14px;
-}
-
-@media (min-width: 768px) {
-    html {
-        font-size: 16px;
-    }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-    position: relative;
     min-height: 100%;
-}
-
-.site-footer {
-    margin-top: auto;
-    background-color: #161616;
-    color: #aaa;
-    padding: 20px 0;
-    text-align: center;
+    scroll-behavior: smooth;
+    font-size: 16px;
 }
 
 body {
+    margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    margin-bottom: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
-.page-content {
+main {
     flex: 1;
 }
 
-footer {
-    margin-top: auto;
-}
-
-.home-service-content a,
-.home-service-content a:visited {
-    display: inline-block;
-    padding: 10px 16px;
-    background-color: #24272b;
-    color: #fff;
+a {
+    color: var(--accent);
     text-decoration: none;
-    border-radius: 6px;
+    transition: var(--transition);
 }
 
-.home-service-content a:hover {
-    background-color: #a78750;
+a:hover {
+    color: var(--primary-hover);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+.page-content {
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+/* ========================================
+   3. NAVIGATION
+   ======================================== */
+
+.site-header {
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    z-index: 100;
+}
+
+.site-navbar {
+    min-height: 80px;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.brand-accent {
+    color: var(--accent);
+}
+
+.navbar-nav {
+    gap: 16px;
+    align-items: center;
+}
+
+.site-navbar .nav-link {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link.active {
+    color: var(--accent);
+}
+
+.auth-nav {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-btn {
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.account-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.account-link i {
+    color: var(--accent);
+    font-size: 1.3rem;
+}
+
+/* ========================================
+   4. BUTTONS
+   ======================================== */
+
+.btn {
+    border-radius: var(--radius);
+    padding: 11px 22px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
     color: #fff;
 }
 
-.services-page .service-content a.service-btn,
-.services-page .service-content a.service-btn:visited {
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary:active {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    color: #fff;
+}
+
+.btn-outline-light {
+    background-color: transparent;
+    border-color: #77717f;
+    color: var(--text-primary);
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(165, 43, 196, 0.12);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ========================================
+   5. HOME - HERO SECTION
+   ======================================== */
+
+.hero-section {
+    position: relative;
+    display: flex;
+    min-height: calc(100vh - 80px);
+
+    background-image:
+            linear-gradient(
+                    90deg,
+                    rgba(11, 11, 16, 0.98) 0%,
+                    rgba(11, 11, 16, 0.85) 30%,
+                    rgba(11, 11, 16, 0.25) 70%,
+                    rgba(11, 11, 16, 0.15) 100%
+            ),
+            linear-gradient(
+                    0deg,
+                    #0b0b10 0%,
+                    transparent 40%
+            ),
+            url("../images/hero-car.jpg");
+
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+}
+
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding-top: 80px;
+    padding-bottom: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+    margin: auto 0;
+}
+
+.hero-eyebrow {
+    display: inline-block;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1.05;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    margin-bottom: 28px;
+}
+
+.hero-title span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 470px;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-actions .btn {
+    padding: 15px 25px;
+}
+
+/* ========================================
+   6. HOME - FEATURES
+   ======================================== */
+
+.hero-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 80px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+.hero-feature {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.hero-feature i {
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.hero-feature h3 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+}
+
+.hero-feature p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* ========================================
+   7. CARDS
+   ======================================== */
+
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-primary);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: var(--primary);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-text {
+    color: var(--text-secondary);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+/* ========================================
+   8. FORMS
+   ======================================== */
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 12px 15px;
+    color-scheme: dark;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(165, 43, 196, 0.15);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.text-danger {
+    color: #ff7585 !important;
+}
+
+/* ========================================
+   9. TABLES
+   ======================================== */
+
+.table {
+    --bs-table-color: var(--text-primary);
+    --bs-table-bg: var(--bg-secondary);
+    --bs-table-border-color: var(--border-color);
+    --bs-table-hover-color: var(--text-primary);
+    --bs-table-hover-bg: var(--bg-card);
+    --bs-table-striped-color: var(--text-primary);
+    --bs-table-striped-bg: var(--bg-card);
+
+    vertical-align: middle;
+}
+
+.table th,
+.table td {
+    padding: 16px;
+}
+
+/* ========================================
+   10. FOOTER
+   ======================================== */
+
+.site-footer {
+    background-color: var(--bg-primary);
+    border-top: 1px solid var(--border-color);
+    padding: 24px 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* ========================================
+   11. RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 991px) {
+
+    .navbar-nav {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .navbar-collapse {
+        padding-top: 20px;
+    }
+
+    .auth-nav {
+        margin-top: 15px;
+    }
+
+    .hero-section {
+        background-position: 65% center;
+    }
+
+    .hero-features {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .hero-section {
+        min-height: auto;
+        background-position: 65% center;
+        background-image:
+                linear-gradient(
+                        90deg,
+                        rgba(11, 11, 16, 0.95),
+                        rgba(11, 11, 16, 0.65)
+                ),
+                url("../images/hero-car.jpg");
+    }
+
+    .hero-container {
+        padding-top: 100px;
+        padding-bottom: 40px;
+    }
+
+    .hero-title {
+        letter-spacing: -1px;
+    }
+
+    .hero-eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .hero-features {
+        grid-template-columns: 1fr;
+        margin-top: 60px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* ========================================
+   12. PAGE HEADERS
+   ======================================== */
+
+.page-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 20px auto 50px;
+}
+
+.page-eyebrow {
+    display: block;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.page-header h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.page-header h1 span {
+    color: var(--accent);
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.page-header::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--accent);
+    margin: 25px auto 0;
+}
+
+/* ========================================
+   13. CATALOG CARDS
+   ======================================== */
+
+.catalog-card {
+    transition:
+            transform var(--transition),
+            border-color var(--transition),
+            box-shadow var(--transition);
+}
+
+.catalog-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 30px rgba(165, 43, 196, 0.12);
+}
+
+.catalog-card .card-img-top {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    object-fit: cover;
+}
+
+.catalog-card .card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.catalog-price {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 24px;
+}
+
+.catalog-card .btn i {
+    margin-left: 5px;
+}
+
+.card-admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.card-admin-actions .btn {
+    font-size: 0.85rem;
+    padding: 8px 15px;
+}
+
+/* ========================================
+   14. EMPTY STATES
+   ======================================== */
+
+.empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+}
+
+.empty-state i {
+    display: block;
+    font-size: 3rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+/* ========================================
+   15. DETAILS PAGES
+   ======================================== */
+
+.details-page {
+    padding: 20px 0;
+}
+
+.back-link {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 12px 20px;
-    margin-top: auto;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 35px;
+}
 
-    background-color: #24272b;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 6px;
+.back-link:hover {
+    color: var(--accent);
+}
+
+.details-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+.details-content {
+    padding: 15px 0;
+}
+
+.details-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.accent-divider {
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent);
+    margin-bottom: 25px;
+}
+
+.details-description {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.details-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.info-label {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.info-label i {
+    color: var(--accent);
+    margin-right: 5px;
+}
+
+.info-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.details-price {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.details-content > .btn {
+    padding: 15px 25px;
+}
+
+.details-content > .btn i {
+    margin-right: 8px;
+}
+
+@media (max-width: 575px) {
+    .details-info {
+        grid-template-columns: 1fr;
+    }
+
+    .details-content > .btn {
+        width: 100%;
+    }
+}
+
+/* ========================================
+   17. MEMBERSHIP CARDS
+   ======================================== */
+
+.membership-card {
+    text-align: center;
+}
+
+.membership-card .card-body {
+    padding: 35px 25px;
+}
+
+.membership-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    background: rgba(165, 43, 196, 0.1);
+    border: 1px solid rgba(165, 43, 196, 0.3);
+    color: var(--accent);
+    font-size: 2rem;
+}
+
+.membership-card .card-title {
+    font-size: 1.8rem;
+}
+
+.membership-card .catalog-price {
+    font-size: 2.5rem;
+    margin: 20px 0;
+}
+
+.membership-card .card-admin-actions {
+    justify-content: center;
+}
+
+.form-text {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 8px;
+}
+
+.form-check-input {
+    background-color: var(--bg-secondary);
+    border-color: var(--text-secondary);
+}
+
+.form-check-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(165, 43, 196, 0.15);
+}
+
+.form-switch .form-check-input {
+    cursor: pointer;
+}
+
+.form-check-label {
+    color: var(--text-primary);
+}
+
+/* ========================================
+   18. LEGAL CONTENT
+   ======================================== */
+
+.legal-content h2 {
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.legal-content h2:first-child {
+    margin-top: 0;
+}
+
+.legal-content p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.legal-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* ========================================
+   19. VEHICLE CARDS
+   ======================================== */
+
+.vehicle-card .card-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+.vehicle-card .page-eyebrow {
+    text-align: center;
+}
+
+.vehicle-info {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.vehicle-info .info-item {
+    background-color: var(--bg-secondary);
+    padding: 15px 20px;
+}
+
+.vehicle-info .info-value {
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   20. APPOINTMENTS TABLE
+   ======================================== */
+
+.appointments-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.appointments-card .table th {
+    padding: 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    background: var(--bg-secondary);
+}
+
+.appointments-card .table th i {
+    color: var(--accent);
+    margin-right: 6px;
+}
+
+.appointments-card .table td {
+    padding: 20px;
+    vertical-align: middle;
+}
+
+.appointments-card .table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.appointment-car {
+    color: var(--text-primary);
     font-weight: 600;
 }
 
-.services-page .service-content a.service-btn:hover {
-    background-color: #a78750;
-    color: #ffffff;
+.appointment-registration {
+    display: block;
+    color: var(--text-secondary);
+    margin-top: 5px;
 }
 
-.subscription-btn,
-.subscription-btn:visited {
+.appointment-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.appointment-actions .btn {
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   21. APPOINTMENT STATUSES
+   ======================================== */
+
+.status {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-
-    background-color: #24272b;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 6px;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
     font-weight: 600;
-
-    transition: background-color 0.2s ease;
+    white-space: nowrap;
 }
 
-.subscription-btn:hover {
-    background-color: #a78750;
-    color: #ffffff;
+.status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
 }
 
-/* Global Back Link */
+/* Pending */
 
-a.back-link,
-a.back-link:visited {
-    display: inline-block;
-    color: #a78750;
-    text-decoration: none;
+.status.pending {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.1);
+}
+
+/* Confirmed */
+
+.status.confirmed {
+    color: #60a5fa;
+    background: rgba(96, 165, 250, 0.1);
+}
+
+/* In Progress */
+
+.status.inprogress {
+    color: #d04ce8;
+    background: rgba(208, 76, 232, 0.1);
+}
+
+/* Completed */
+
+.status.completed {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.1);
+}
+
+/* Cancelled */
+
+.status.cancelled,
+.status.canceled {
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.1);
+}
+
+
+/* ========================================
+   22. APPOINTMENT DETAILS
+   ======================================== */
+
+.appointment-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.appointment-details-header .card-title {
+    margin-bottom: 0;
+}
+
+.appointment-text-section {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+}
+
+.appointment-text-section h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
     font-weight: 600;
-    transition: color 0.2s ease;
+    margin-bottom: 12px;
 }
 
-a.back-link:hover {
-    color: #24272b;
+.appointment-text-section h3 i {
+    color: var(--accent);
+    margin-right: 8px;
+}
+
+.appointment-text-section p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    margin-bottom: 0;
+}
+/* ========================================
+   23. BOOKING FORM
+   ======================================== */
+
+.booking-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(165, 43, 196, 0.08);
+    border: 1px solid rgba(165, 43, 196, 0.25);
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.booking-notice i {
+    color: var(--accent);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.booking-notice a {
+    color: var(--accent);
+    font-weight: 600;
     text-decoration: underline;
 }
 
-/* Shared responsive form layout */
+input[type="datetime-local"] {
+    color-scheme: dark;
+}
 
-@media (max-width: 767px) {
-    .form-page {
-        padding: 25px 18px;
+/* ========================================
+   24. IDENTITY & AUTHENTICATION
+   ======================================== */
+
+.auth-page {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.auth-page .page-header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.auth-page .form-card {
+    padding: 35px;
+}
+
+.auth-page .btn-primary {
+    padding: 14px;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border-color);
+}
+
+.auth-footer p {
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.auth-footer a:hover {
+    color: var(--primary-hover);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.7;
+}
+
+@media (max-width: 576px) {
+    .auth-page .form-card {
+        padding: 22px;
     }
 }

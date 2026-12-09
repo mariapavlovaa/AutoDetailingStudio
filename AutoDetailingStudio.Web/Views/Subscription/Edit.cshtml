@@ -1,79 +1,121 @@
-
 @model AutoDetailingStudio.ViewModels.Subscription.SubscriptionEditViewModel
 
 @{
     ViewData["Title"] = "Edit Subscription";
 }
 
-<div class="container mt-5 mb-5">
-    <h2 class="mb-4">Edit Subscription</h2>
+<section class="form-page">
 
-    <form asp-controller="Subscription"
-          asp-action="Edit"
-          asp-route-id="@Model.Id"
-          method="post">
+    <a asp-action="Index" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Subscriptions
+    </a>
 
-        
-        <input asp-for="Id" type="hidden"/>
+    <div class="page-header">
+        <span class="page-eyebrow">Membership Management</span>
+        <h1>Edit <span>Subscription</span></h1>
+        <p>Update membership information, pricing and benefits.</p>
+    </div>
 
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger"></div>
+    <div class="form-card">
 
-        <div class="mb-3">
-            <label asp-for="Name" class="form-label"></label>
-            <input asp-for="Name" class="form-control"/>
-            <span asp-validation-for="Name" class="text-danger"></span>
-        </div>
+        <form asp-controller="Subscription"
+              asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post">
 
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label"></label>
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="4"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
-        </div>
+            <input asp-for="Id" type="hidden"/>
 
-        <div class="mb-3">
-            <label asp-for="Price" class="form-label"></label>
-            <input asp-for="Price"
-                   class="form-control"
-                   type="text"
-                   inputmode="decimal"/>
-            <span asp-validation-for="Price" class="text-danger"></span>
-        </div>
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
 
-        <div class="mb-3">
-            <label asp-for="DiscountPercent" class="form-label">
-                Discount
-            </label>
-            <input asp-for="DiscountPercent"
-                   class="form-control"
-                   type="text"
-                   inputmode="decimal"/>
-            <div class="form-text">
-                Enter 0.20 for a 20% discount.
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control"/>
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
             </div>
-            <span asp-validation-for="DiscountPercent"
-                  class="text-danger"></span>
-        </div>
 
-        <div class="form-check mb-4">
-            <input asp-for="IsActive" class="form-check-input"/>
-            <label asp-for="IsActive" class="form-check-label">
-                Active Subscription
-            </label>
-        </div>
+            <div class="mb-4">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="4"></textarea>
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
+            </div>
 
-        <button type="submit" class="btn btn-dark">
-            Save Changes
-        </button>
+            <div class="row g-3 mb-4">
 
-        <a asp-action="Index"
-           class="btn btn-outline-secondary ms-2">
-            Cancel
-        </a>
-    </form>
-</div>
+                <div class="col-md-6">
+
+                    <label asp-for="Price" class="form-label">
+                        Price (€)
+                    </label>
+
+                    <input asp-for="Price"
+                           class="form-control"
+                           type="text"
+                           inputmode="decimal"/>
+
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <label asp-for="DiscountPercent" class="form-label">
+                        Service Discount
+                    </label>
+
+                    <input asp-for="DiscountPercent"
+                           class="form-control"
+                           type="text"
+                           inputmode="decimal"/>
+
+                    <div class="form-text">
+                        Enter 0.20 for a 20% discount.
+                    </div>
+
+                    <span asp-validation-for="DiscountPercent"
+                          class="text-danger"></span>
+
+                </div>
+
+            </div>
+
+            <div class="form-check form-switch mb-4">
+
+                <input asp-for="IsActive"
+                       class="form-check-input"
+                       role="switch"/>
+
+                <label asp-for="IsActive" class="form-check-label">
+                    Active Subscription
+                </label>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i>
+                    Save Changes
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-light">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial"/>

@@ -9,59 +9,95 @@
         : "My Appointments";
 }
 
-<div class="container py-5">
-    <h2 class="mb-2">@ViewData["Title"]</h2>
+<section class="catalog-page">
 
-    <p class="text-muted mb-4">
-        @if (isAdmin)
-        {
-            <text>View and manage all customer appointments.</text>
-        }
-        else
-        {
-            <text>Manage your detailing appointments.</text>
-        }
-    </p>
+    <div class="page-header">
+
+        <span class="page-eyebrow">
+            @(isAdmin ? "Appointment Management" : "Your Detailing Experience")
+        </span>
+
+        <h1>
+            @(isAdmin ? "All" : "My") <span>Appointments</span>
+        </h1>
+
+        <p>
+            @(isAdmin
+                ? "View and manage all customer appointments."
+                : "Manage your detailing appointments and track their status.")
+        </p>
+
+    </div>
 
     @if (!Model.Any())
     {
-        <div class="empty-state text-center">
-            <h5>No appointments yet</h5>
+        <div class="empty-state">
 
-            <p class="text-muted mb-0">
-                @if (isAdmin)
-                {
-                    <text>There are no customer appointments yet.</text>
-                }
-                else
-                {
-                    <text>You haven't booked any services yet.</text>
-                }
+            <i class="bi bi-calendar-x"></i>
+
+            <h3>No appointments yet</h3>
+
+            <p>
+                @(isAdmin
+                    ? "There are no customer appointments yet."
+                    : "You haven't booked any services yet.")
             </p>
+
+            @if (!isAdmin)
+            {
+                <a asp-controller="Service"
+                   asp-action="Index"
+                   class="btn btn-primary mt-3">
+
+                    <i class="bi bi-calendar-plus"></i>
+                    Explore Services
+
+                </a>
+            }
+
         </div>
     }
     else
     {
         <div class="appointments-card table-responsive">
+
             <table class="table table-hover align-middle mb-0">
+
                 <thead>
                 <tr>
-                    <th>Car</th>
-                    <th>Service</th>
-                    <th>Date & Time</th>
+                    <th>
+                        <i class="bi bi-car-front"></i>
+                        Vehicle
+                    </th>
+
+                    <th>
+                        <i class="bi bi-stars"></i>
+                        Service
+                    </th>
+
+                    <th>
+                        <i class="bi bi-calendar-event"></i>
+                        Date &amp; Time
+                    </th>
+
                     <th>Status</th>
-                    <th></th>
+
+                    <th class="text-end">Actions</th>
                 </tr>
                 </thead>
 
                 <tbody>
+
                 @foreach (var appointment in Model)
                 {
                     <tr>
-                        <td>
-                            @appointment.CarBrand
 
-                            <small class="d-block text-muted">
+                        <td>
+                            <span class="appointment-car">
+                                @appointment.CarBrand
+                            </span>
+
+                            <small class="appointment-registration">
                                 @appointment.RegistrationNumber
                             </small>
                         </td>
@@ -75,51 +111,73 @@
                         </td>
 
                         <td>
-                                <span class="status @appointment.Status.ToString().ToLowerInvariant()">
-                                    @appointment.Status
-                                </span>
+                            <span class="status @appointment.Status.ToString().ToLowerInvariant()">
+
+                                @appointment.Status
+
+                            </span>
                         </td>
 
-                        <td class="text-end">
-                            @if (isAdmin)
-                            {
-                                <a asp-controller="AdminAppointment"
-                                   asp-action="Details"
-                                   asp-route-id="@appointment.Id"
-                                   class="btn btn-outline-dark btn-sm">
-                                    Details
-                                </a>
-                            }
-                            else
-                            {
-                                <a asp-controller="Appointment"
-                                   asp-action="Details"
-                                   asp-route-id="@appointment.Id"
-                                   class="btn btn-outline-dark btn-sm">
-                                    Details
-                                </a>
+                        <td>
 
-                                @if (appointment.Status == AppointmentStatus.Pending)
+                            <div class="appointment-actions">
+
+                                @if (isAdmin)
                                 {
-                                    <form asp-controller="Appointment"
-                                          asp-action="Cancel"
-                                          asp-route-id="@appointment.Id"
-                                          method="post"
-                                          class="d-inline">
+                                    <a asp-controller="AdminAppointment"
+                                       asp-action="Details"
+                                       asp-route-id="@appointment.Id"
+                                       class="btn btn-outline-light btn-sm">
 
-                                        <button type="submit"
-                                                class="btn btn-outline-danger btn-sm"
-                                                onclick="return confirm('Are you sure you want to cancel this appointment?');">
-                                            Cancel
-                                        </button>
-                                    </form>
+                                        <i class="bi bi-eye"></i>
+                                        Details
+
+                                    </a>
                                 }
-                            }
+                                else
+                                {
+                                    <a asp-controller="Appointment"
+                                       asp-action="Details"
+                                       asp-route-id="@appointment.Id"
+                                       class="btn btn-outline-light btn-sm">
+
+                                        <i class="bi bi-eye"></i>
+                                        Details
+
+                                    </a>
+
+                                    @if (appointment.Status == AppointmentStatus.Pending)
+                                    {
+                                        <form asp-controller="Appointment"
+                                              asp-action="Cancel"
+                                              asp-route-id="@appointment.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+
+                                            <button type="submit"
+                                                    class="btn btn-outline-danger btn-sm">
+
+                                                <i class="bi bi-x-lg"></i>
+                                                Cancel
+
+                                            </button>
+
+                                        </form>
+                                    }
+                                }
+
+                            </div>
+
                         </td>
+
                     </tr>
                 }
+
                 </tbody>
+
             </table>
+
         </div>
     }
-</div>
+
+</section>
