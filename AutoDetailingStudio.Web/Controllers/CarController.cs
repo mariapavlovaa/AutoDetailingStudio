@@ -6,6 +6,7 @@ using AutoDetailingStudio.ViewModels.Car;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using static AutoDetailingStudio.Common.ErrorMessages.Car;
 
 namespace AutoDetailingStudio.Web.Controllers;
 
@@ -229,7 +230,7 @@ public class CarController : Controller
 
         if (!isDeleted)
         {
-            return NotFound();
+            TempData["ErrorMessage"] = DeleteFailed;
         }
 
         return RedirectToAction(nameof(Index));

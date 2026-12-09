@@ -1,5 +1,6 @@
 using AutoDetailingStudio.Data;
 using AutoDetailingStudio.Data.Models;
+using AutoDetailingStudio.Data.Models.Enums;
 using AutoDetailingStudio.Services.Core.Contracts;
 using AutoDetailingStudio.Services.Data.Car.Request;
 using AutoDetailingStudio.Services.Data.Car.Response;
@@ -91,13 +92,16 @@ public class CarService : ICarService
     public async Task<bool> DeleteAsync(Guid id, string userId)
     {
         Car? car = await _context.Cars
+            .Include(c=>c.Appointments)
             .FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);
-
-        if (car == null)
+        if (car == null||car.Appointments.Any(a=>
+                a.Status==AppointmentStatus.Pending||
+                a.Status==AppointmentStatus.Confirmed||
+                a.Status==AppointmentStatus.InProgress))
         {
             return false;
         }
-
+        
         _context.Cars.Remove(car);
         await _context.SaveChangesAsync();
 
