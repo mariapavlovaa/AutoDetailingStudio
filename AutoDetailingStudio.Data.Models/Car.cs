@@ -31,4 +31,6 @@ public class Car
 
     public virtual ICollection<Appointment> Appointments { get; set; }
         = new HashSet<Appointment>();
+    
+    public bool IsDeleted { get; set; } = false;
 }

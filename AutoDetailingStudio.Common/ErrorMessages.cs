@@ -45,6 +45,9 @@ public static class ErrorMessages
 
         public const string VehicleTypeInvalid =
             "Please select a valid vehicle type.";
+        
+        public const string DeleteFailed =
+            "The vehicle is unavailable or has active appointments.";
     }
 
 
