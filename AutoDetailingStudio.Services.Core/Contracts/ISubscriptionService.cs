@@ -9,11 +9,11 @@ public interface ISubscriptionService
         bool includeInactive = false);
 
     Task<SubscriptionDetailsDto?> GetByIdAsync(
-        int id, bool includeInactive = false);
+        Guid id, bool includeInactive = false);
 
     Task CreateAsync(SubscriptionCreateDto model);
 
     Task<bool> EditAsync(SubscriptionEditDto model);
 
-    Task<bool> DeleteAsync(int id);
+    Task<bool> DeleteAsync(Guid id);
 }

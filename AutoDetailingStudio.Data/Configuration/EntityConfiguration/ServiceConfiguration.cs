@@ -10,7 +10,7 @@ public class ServiceConfiguration : IEntityTypeConfiguration<Service>
     {
         new Service
         {
-            Id = 1,
+            Id = Guid.Parse("d92a74b1-38c6-4e15-9f20-7b83a6c502d1"),
             Name = "Exterior Wash",
             Description = "Professional exterior wash, wheel cleaning and drying.",
             ImageUrl = "/images/exterior-wash.jpg",
@@ -20,7 +20,7 @@ public class ServiceConfiguration : IEntityTypeConfiguration<Service>
         },
         new Service
         {
-            Id = 2,
+            Id = Guid.Parse("e83b65c2-49d7-4f26-a031-8c94b7d613e2"),
             Name = "Interior Cleaning",
             Description = "Vacuuming, dashboard cleaning and interior surface treatment.",
             ImageUrl = "/images/interior-cleaning.jpg",
@@ -30,7 +30,7 @@ public class ServiceConfiguration : IEntityTypeConfiguration<Service>
         },
         new Service
         {
-            Id = 3,
+            Id = Guid.Parse("f74c56d3-50e8-4037-b142-9da5c8e724f3"),
             Name = "Full Car Wash",
             Description = "Complete exterior and interior vehicle cleaning.",
             ImageUrl = "/images/full-car-wash.jpg",
@@ -40,7 +40,7 @@ public class ServiceConfiguration : IEntityTypeConfiguration<Service>
         },
         new Service
         {
-            Id = 4,
+            Id = Guid.Parse("a65d47e4-61f9-4148-8253-aeb6d9f835a4"),
             Name = "Interior Detailing",
             Description = "Deep cleaning of seats, carpets and upholstery.",
             ImageUrl = "/images/interior-detailing.jpg",
@@ -50,7 +50,7 @@ public class ServiceConfiguration : IEntityTypeConfiguration<Service>
         },
         new Service
         {
-            Id = 5,
+            Id = Guid.Parse("b56e38f5-720a-4259-9364-bfc7ea0946b5"),
             Name = "Paint Polishing",
             Description = "Machine polishing to reduce scratches and restore paint gloss.",
             ImageUrl = "/images/paint-polishing.jpg",
@@ -60,7 +60,7 @@ public class ServiceConfiguration : IEntityTypeConfiguration<Service>
         },
         new Service
         {
-            Id = 6,
+            Id = Guid.Parse("c47f2906-831b-436a-a475-c0d8fb1a57c6"),
             Name = "Ceramic Coating",
             Description = "Application of protective ceramic coating for long-lasting paint protection.",
             ImageUrl = "/images/ceramic-coating.jpg",

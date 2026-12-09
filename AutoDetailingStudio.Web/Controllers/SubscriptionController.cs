@@ -27,7 +27,7 @@ public class SubscriptionController : Controller
         IEnumerable<SubscriptionAllViewModel> model = subscriptions
             .Select(s => new SubscriptionAllViewModel
             {
-                Id = s.Id,
+                Id = s.Id.ToString(),
                 Name = s.Name,
                 Price = s.Price,
                 IsActive = s.IsActive
@@ -37,7 +37,7 @@ public class SubscriptionController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(Guid id)
     {
         SubscriptionDetailsDto? subscription =
             await _subscriptionService.GetByIdAsync(id);
@@ -49,7 +49,7 @@ public class SubscriptionController : Controller
 
         SubscriptionDetailsViewModel model = new SubscriptionDetailsViewModel
         {
-            Id = subscription.Id,
+            Id = subscription.Id.ToString(),
             Name = subscription.Name,
             Description = subscription.Description,
             Price = subscription.Price,
@@ -91,7 +91,7 @@ public class SubscriptionController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Edit(int id)
+    public async Task<IActionResult> Edit(Guid id)
     {
         SubscriptionDetailsDto? subscription =
             await _subscriptionService.GetByIdAsync(id, true);
@@ -103,7 +103,7 @@ public class SubscriptionController : Controller
 
         SubscriptionEditViewModel model = new SubscriptionEditViewModel
         {
-            Id = subscription.Id,
+            Id = subscription.Id.ToString(),
             Name = subscription.Name,
             Description = subscription.Description,
             Price = subscription.Price,
@@ -117,9 +117,9 @@ public class SubscriptionController : Controller
     [HttpPost]
     [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, SubscriptionEditViewModel model)
+    public async Task<IActionResult> Edit(Guid id, SubscriptionEditViewModel model)
     {
-        if (id != model.Id)
+       if (!Guid.TryParse(model.Id, out Guid subscriptionId) || id != subscriptionId)
         {
             return BadRequest();
         }
@@ -131,7 +131,7 @@ public class SubscriptionController : Controller
 
         SubscriptionEditDto dto = new SubscriptionEditDto
         {
-            Id = model.Id,
+            Id = subscriptionId,
             Name = model.Name,
             Description = model.Description,
             Price = model.Price,
@@ -152,7 +152,7 @@ public class SubscriptionController : Controller
     [HttpPost]
     [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         bool isDeleted = await _subscriptionService.DeleteAsync(id);
 

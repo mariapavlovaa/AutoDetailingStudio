@@ -44,7 +44,7 @@ public class CarController : Controller
         IEnumerable<CarAllViewModel> model = cars
             .Select(c => new CarAllViewModel
             {
-                Id = c.Id,
+                Id = c.Id.ToString(),
                 Brand = c.Brand,
                 RegistrationNumber = c.RegistrationNumber,
                 VehicleType = c.VehicleType
@@ -54,7 +54,7 @@ public class CarController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(Guid id)
     {
         if (User.IsInRole("Admin"))
         {
@@ -78,7 +78,7 @@ public class CarController : Controller
 
         CarDetailsViewModel model = new CarDetailsViewModel
         {
-            Id = car.Id,
+            Id = car.Id.ToString(),
             Brand = car.Brand,
             RegistrationNumber = car.RegistrationNumber,
             VehicleType = car.VehicleType
@@ -132,7 +132,7 @@ public class CarController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Edit(int id)
+    public async Task<IActionResult> Edit(Guid id)
     {
         if (User.IsInRole("Admin"))
         {
@@ -155,7 +155,7 @@ public class CarController : Controller
 
         CarEditViewModel model = new CarEditViewModel
         {
-            Id = car.Id,
+            Id = car.Id.ToString(),
             Brand = car.Brand,
             RegistrationNumber = car.RegistrationNumber,
             VehicleType = car.VehicleType
@@ -166,14 +166,14 @@ public class CarController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, CarEditViewModel model)
+    public async Task<IActionResult> Edit(Guid id, CarEditViewModel model)
     {
         if (User.IsInRole("Admin"))
         {
             return Forbid();
         }
 
-        if (id != model.Id)
+        if (!Guid.TryParse(model.Id, out Guid carId) || id != carId)
         {
             return BadRequest();
         }
@@ -192,7 +192,7 @@ public class CarController : Controller
 
         CarEditDto dto = new CarEditDto
         {
-            Id = model.Id,
+            Id = carId,
             Brand = model.Brand,
             RegistrationNumber = model.RegistrationNumber,
             VehicleType = model.VehicleType
@@ -211,7 +211,7 @@ public class CarController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         if (User.IsInRole("Admin"))
         {

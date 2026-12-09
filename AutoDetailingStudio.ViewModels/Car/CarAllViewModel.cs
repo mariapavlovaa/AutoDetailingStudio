@@ -4,7 +4,7 @@ namespace AutoDetailingStudio.ViewModels.Car;
 
 public class CarAllViewModel
 {
-    public int Id { get; set; }
+    public string Id { get; set; } = null!;
 
     public string Brand { get; set; } = null!;
 

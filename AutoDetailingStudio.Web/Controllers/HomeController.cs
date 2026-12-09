@@ -31,7 +31,7 @@ public class HomeController : Controller
             .ThenBy(s => s.Id)
             .Select(s => new ServiceAllViewModel()
             {
-                Id = s.Id,
+                Id = s.Id.ToString(),
                 Name = s.Name,
                 Price = s.Price,
                 ImageUrl = s.ImageUrl

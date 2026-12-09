@@ -10,11 +10,11 @@ using static ErrorMessages.Appointment;
 
 public class AppointmentCreateViewModel
 {
-    public int ServiceId { get; set; }
+    public string ServiceId { get; set; } = null!;
 
     [ValidateNever] public string ServiceName { get; set; } = null!;
 
-    [Required(ErrorMessage = CarRequired)] public int? CarId { get; set; }
+    [Required(ErrorMessage = CarRequired)] public string? CarId { get; set; } = null!;
 
     [Required(ErrorMessage = AppointmentDateRequired)]
     public DateTime? StartTime { get; set; }

@@ -28,7 +28,7 @@ public class AdminAppointmentController : Controller
         IEnumerable<AppointmentGetAllViewModel> model = appointments
             .Select(a => new AppointmentGetAllViewModel
             {
-                Id = a.Id,
+                Id = a.Id.ToString(),
                 CarBrand = a.CarBrand,
                 RegistrationNumber = a.RegistrationNumber,
                 ServiceName = a.ServiceName,
@@ -41,7 +41,7 @@ public class AdminAppointmentController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(Guid id)
     {
         AppointmentDetailsDto?
             appointment = await _appointmentService.GetByIdForAdminAsync(id);
@@ -69,7 +69,7 @@ public class AdminAppointmentController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> ChangeStatus(int id, AppointmentStatus status)
+    public async Task<IActionResult> ChangeStatus(Guid id, AppointmentStatus status)
     {
         if (!ModelState.IsValid || !Enum.IsDefined(typeof(AppointmentStatus), status))
         {
@@ -89,7 +89,7 @@ public class AdminAppointmentController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         bool isDeleted = await _appointmentService.DeleteAsync(id);
 

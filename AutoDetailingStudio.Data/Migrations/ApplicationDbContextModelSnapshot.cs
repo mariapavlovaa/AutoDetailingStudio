@@ -24,14 +24,12 @@ namespace AutoDetailingStudio.Data.Migrations
 
             modelBuilder.Entity("AutoDetailingStudio.Data.Models.Appointment", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
+                        .HasColumnType("uniqueidentifier");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("CarId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("CarId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -40,8 +38,8 @@ namespace AutoDetailingStudio.Data.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
-                    b.Property<int>("ServiceId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("ServiceId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("datetime2");
@@ -66,11 +64,9 @@ namespace AutoDetailingStudio.Data.Migrations
 
             modelBuilder.Entity("AutoDetailingStudio.Data.Models.Car", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Brand")
                         .IsRequired()
@@ -98,11 +94,9 @@ namespace AutoDetailingStudio.Data.Migrations
 
             modelBuilder.Entity("AutoDetailingStudio.Data.Models.Service", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -135,7 +129,7 @@ namespace AutoDetailingStudio.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = new Guid("d92a74b1-38c6-4e15-9f20-7b83a6c502d1"),
                             Description = "Professional exterior wash, wheel cleaning and drying.",
                             DurationMinutes = 30,
                             ImageUrl = "/images/exterior-wash.jpg",
@@ -145,7 +139,7 @@ namespace AutoDetailingStudio.Data.Migrations
                         },
                         new
                         {
-                            Id = 2,
+                            Id = new Guid("e83b65c2-49d7-4f26-a031-8c94b7d613e2"),
                             Description = "Vacuuming, dashboard cleaning and interior surface treatment.",
                             DurationMinutes = 60,
                             ImageUrl = "/images/interior-cleaning.jpg",
@@ -155,7 +149,7 @@ namespace AutoDetailingStudio.Data.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = new Guid("f74c56d3-50e8-4037-b142-9da5c8e724f3"),
                             Description = "Complete exterior and interior vehicle cleaning.",
                             DurationMinutes = 90,
                             ImageUrl = "/images/full-car-wash.jpg",
@@ -165,7 +159,7 @@ namespace AutoDetailingStudio.Data.Migrations
                         },
                         new
                         {
-                            Id = 4,
+                            Id = new Guid("a65d47e4-61f9-4148-8253-aeb6d9f835a4"),
                             Description = "Deep cleaning of seats, carpets and upholstery.",
                             DurationMinutes = 180,
                             ImageUrl = "/images/interior-detailing.jpg",
@@ -175,7 +169,7 @@ namespace AutoDetailingStudio.Data.Migrations
                         },
                         new
                         {
-                            Id = 5,
+                            Id = new Guid("b56e38f5-720a-4259-9364-bfc7ea0946b5"),
                             Description = "Machine polishing to reduce scratches and restore paint gloss.",
                             DurationMinutes = 300,
                             ImageUrl = "/images/paint-polishing.jpg",
@@ -185,7 +179,7 @@ namespace AutoDetailingStudio.Data.Migrations
                         },
                         new
                         {
-                            Id = 6,
+                            Id = new Guid("c47f2906-831b-436a-a475-c0d8fb1a57c6"),
                             Description = "Application of protective ceramic coating for long-lasting paint protection.",
                             DurationMinutes = 480,
                             ImageUrl = "/images/ceramic-coating.jpg",
@@ -197,11 +191,9 @@ namespace AutoDetailingStudio.Data.Migrations
 
             modelBuilder.Entity("AutoDetailingStudio.Data.Models.Subscription", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Description")
                         .HasMaxLength(500)
@@ -230,7 +222,7 @@ namespace AutoDetailingStudio.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = new Guid("a4c80e71-89b2-4d63-91f5-26e83b7c104d"),
                             Description = "Basic car care subscription with a 5% discount on all services.",
                             DiscountPercent = 0.05m,
                             IsActive = true,
@@ -239,7 +231,7 @@ namespace AutoDetailingStudio.Data.Migrations
                         },
                         new
                         {
-                            Id = 2,
+                            Id = new Guid("b7d92f83-36a1-4e52-8c74-19f60a5d238e"),
                             Description = "Premium car care subscription with a 10% discount on all services.",
                             DiscountPercent = 0.10m,
                             IsActive = true,
@@ -248,7 +240,7 @@ namespace AutoDetailingStudio.Data.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = new Guid("c6e14a95-57d3-4f81-a269-38b72c9e406f"),
                             Description = "VIP car care subscription with a 20% discount on all services.",
                             DiscountPercent = 0.20m,
                             IsActive = true,
@@ -354,11 +346,9 @@ namespace AutoDetailingStudio.Data.Migrations
 
             modelBuilder.Entity("AutoDetailingStudio.Data.Models.UserSubscription", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("DurationMonths")
                         .HasColumnType("int");
@@ -369,8 +359,8 @@ namespace AutoDetailingStudio.Data.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("SubscriptionId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("SubscriptionId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<decimal>("TotalPricePaid")
                         .HasPrecision(18, 2)

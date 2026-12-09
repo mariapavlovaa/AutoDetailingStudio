@@ -2,7 +2,7 @@ namespace AutoDetailingStudio.ViewModels.Subscription;
 
 public class SubscriptionEditViewModel : SubscriptionCreateViewModel
 {
-    public int Id { get; set; }
+    public string Id { get; set; } = null!;
 
     public bool IsActive { get; set; }
 }
