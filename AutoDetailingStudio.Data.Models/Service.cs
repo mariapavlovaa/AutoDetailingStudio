@@ -7,7 +7,7 @@ using static Common.EntityValidation.Service;
 
 public class Service
 {
-    [Key] public int Id { get; set; }
+    [Key] public Guid Id { get; set; }
 
     [Required]
     [MaxLength(ServiceNameMaxLength)]

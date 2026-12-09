@@ -7,9 +7,9 @@ public interface IServiceService
 {
     Task<IEnumerable<ServiceGetAllDto>> GetAllAsync();
 
-    Task<ServiceDetailsDto?> GetByIdAsync(int id);
+    Task<ServiceDetailsDto?> GetByIdAsync(Guid id);
 
     Task CreateAsync(ServiceCreateDto model);
     Task<bool> EditAsync(ServiceEditDto model);
-    Task<bool> DeleteAsync(int id);
+    Task<bool> DeleteAsync(Guid id);
 }

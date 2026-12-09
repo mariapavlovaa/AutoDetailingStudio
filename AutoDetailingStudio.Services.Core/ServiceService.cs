@@ -38,7 +38,7 @@ public class ServiceService : IServiceService
         return allServices;
     }
 
-    public async Task<ServiceDetailsDto?> GetByIdAsync(int id)
+    public async Task<ServiceDetailsDto?> GetByIdAsync(Guid id)
     {
         ServiceDetailsDto? service = await _context.Services
             .AsNoTracking()
@@ -94,7 +94,7 @@ public class ServiceService : IServiceService
         return true;
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(Guid id)
     {
         Service? service = await _context.Services
             .FirstOrDefaultAsync(s => s.Id == id && s.IsActive);

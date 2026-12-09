@@ -22,7 +22,7 @@ public class ServiceController : Controller
         IEnumerable<ServiceGetAllDto> allServices = await _service.GetAllAsync();
         IEnumerable<ServiceAllViewModel> models = allServices.Select(s => new ServiceAllViewModel()
         {
-            Id = s.Id,
+            Id = s.Id.ToString(),
             ImageUrl = s.ImageUrl,
             Name = s.Name,
             Price = s.Price
@@ -32,7 +32,7 @@ public class ServiceController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(Guid id)
     {
         ServiceDetailsDto? service = await _service.GetByIdAsync(id);
 
@@ -43,7 +43,7 @@ public class ServiceController : Controller
 
         ServiceDetailsViewModel model = new ServiceDetailsViewModel
         {
-            Id = service.Id,
+            Id = service.Id.ToString(),
             Name = service.Name,
             Description = service.Description,
             Price = service.Price,
@@ -88,7 +88,7 @@ public class ServiceController : Controller
 
     [HttpGet]
     [Authorize(Roles = "Admin")]
-    public async Task<IActionResult> Edit(int id)
+    public async Task<IActionResult> Edit(Guid id)
     {
         ServiceDetailsDto? service = await _service.GetByIdAsync(id);
 
@@ -99,7 +99,7 @@ public class ServiceController : Controller
 
         ServiceEditViewModel model = new ServiceEditViewModel
         {
-            Id = service.Id,
+            Id = service.Id.ToString(),
             Name = service.Name,
             Description = service.Description,
             Price = service.Price,
@@ -114,9 +114,9 @@ public class ServiceController : Controller
     [HttpPost]
     [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, ServiceEditViewModel model)
+    public async Task<IActionResult> Edit(Guid id, ServiceEditViewModel model)
     {
-        if (id != model.Id)
+        if (!Guid.TryParse(model.Id, out Guid serviceId) || id != serviceId)
         {
             return BadRequest();
         }
@@ -128,7 +128,7 @@ public class ServiceController : Controller
 
         ServiceEditDto dto = new ServiceEditDto
         {
-            Id = model.Id,
+            Id = serviceId,
             Name = model.Name,
             Description = model.Description,
             Price = model.Price,
@@ -149,7 +149,7 @@ public class ServiceController : Controller
     [HttpPost]
     [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         bool isDeleted = await _service.DeleteAsync(id);
 

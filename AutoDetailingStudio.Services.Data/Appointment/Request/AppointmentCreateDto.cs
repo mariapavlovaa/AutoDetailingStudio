@@ -2,9 +2,9 @@ namespace AutoDetailingStudio.Services.Data.Appointment.Request;
 
 public class AppointmentCreateDto
 {
-    public int ServiceId { get; set; }
+    public Guid ServiceId { get; set; }
 
-    public int CarId { get; set; }
+    public Guid CarId { get; set; }
 
     public DateTime StartTime { get; set; }
 

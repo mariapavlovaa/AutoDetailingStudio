@@ -2,7 +2,7 @@ namespace AutoDetailingStudio.Services.Data.Service.Response;
 
 public class ServiceDetailsDto
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string Name { get; set; } = null!;
 

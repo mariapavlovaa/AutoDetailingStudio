@@ -8,18 +8,18 @@ using static Common.EntityValidation.Appointment;
 
 public class Appointment
 {
-    [Key] public int Id { get; set; }
+    [Key] public Guid Id { get; set; }
 
     [Required] public string UserId { get; set; } = null!;
 
     [ForeignKey(nameof(UserId))] public virtual User User { get; set; } = null!;
 
 
-    public int CarId { get; set; }
+    public Guid CarId { get; set; }
 
     [ForeignKey(nameof(CarId))] public virtual Car Car { get; set; } = null!;
 
-    public int ServiceId { get; set; }
+    public Guid ServiceId { get; set; }
     [ForeignKey(nameof(ServiceId))] public virtual Service Service { get; set; } = null!;
 
 

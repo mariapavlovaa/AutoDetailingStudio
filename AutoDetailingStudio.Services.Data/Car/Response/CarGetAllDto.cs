@@ -4,7 +4,7 @@ namespace AutoDetailingStudio.Services.Data.Car.Response;
 
 public class CarGetAllDto
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string Brand { get; set; } = null!;
 

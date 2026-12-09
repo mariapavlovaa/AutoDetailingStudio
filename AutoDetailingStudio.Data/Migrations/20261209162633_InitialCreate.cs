@@ -58,8 +58,7 @@ namespace AutoDetailingStudio.Data.Migrations
                 name: "Services",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: false),
                     ImageUrl = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
@@ -76,8 +75,7 @@ namespace AutoDetailingStudio.Data.Migrations
                 name: "Subscriptions",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: true),
                     Price = table.Column<decimal>(type: "decimal(6,2)", precision: 6, scale: 2, nullable: false),
@@ -199,8 +197,7 @@ namespace AutoDetailingStudio.Data.Migrations
                 name: "Cars",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     Brand = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
                     RegistrationNumber = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: false),
@@ -221,10 +218,9 @@ namespace AutoDetailingStudio.Data.Migrations
                 name: "UserSubscriptions",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    SubscriptionId = table.Column<int>(type: "int", nullable: false),
+                    SubscriptionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     StartDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     DurationMonths = table.Column<int>(type: "int", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
@@ -251,11 +247,10 @@ namespace AutoDetailingStudio.Data.Migrations
                 name: "Appointments",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    CarId = table.Column<int>(type: "int", nullable: false),
-                    ServiceId = table.Column<int>(type: "int", nullable: false),
+                    CarId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    ServiceId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     StartTime = table.Column<DateTime>(type: "datetime2", nullable: false),
                     Status = table.Column<int>(type: "int", nullable: false),
                     Notes = table.Column<string>(type: "nvarchar(1000)", maxLength: 1000, nullable: true),
@@ -298,12 +293,12 @@ namespace AutoDetailingStudio.Data.Migrations
                 columns: new[] { "Id", "Description", "DurationMinutes", "ImageUrl", "IsActive", "Name", "Price" },
                 values: new object[,]
                 {
-                    { 1, "Professional exterior wash, wheel cleaning and drying.", 30, "/images/exterior-wash.jpg", true, "Exterior Wash", 30.00m },
-                    { 2, "Vacuuming, dashboard cleaning and interior surface treatment.", 60, "/images/interior-cleaning.jpg", true, "Interior Cleaning", 50.00m },
-                    { 3, "Complete exterior and interior vehicle cleaning.", 90, "/images/full-car-wash.jpg", true, "Full Car Wash", 75.00m },
-                    { 4, "Deep cleaning of seats, carpets and upholstery.", 180, "/images/interior-detailing.jpg", true, "Interior Detailing", 180.00m },
-                    { 5, "Machine polishing to reduce scratches and restore paint gloss.", 300, "/images/paint-polishing.jpg", true, "Paint Polishing", 350.00m },
-                    { 6, "Application of protective ceramic coating for long-lasting paint protection.", 480, "/images/ceramic-coating.jpg", true, "Ceramic Coating", 650.00m }
+                    { new Guid("a65d47e4-61f9-4148-8253-aeb6d9f835a4"), "Deep cleaning of seats, carpets and upholstery.", 180, "/images/interior-detailing.jpg", true, "Interior Detailing", 180.00m },
+                    { new Guid("b56e38f5-720a-4259-9364-bfc7ea0946b5"), "Machine polishing to reduce scratches and restore paint gloss.", 300, "/images/paint-polishing.jpg", true, "Paint Polishing", 350.00m },
+                    { new Guid("c47f2906-831b-436a-a475-c0d8fb1a57c6"), "Application of protective ceramic coating for long-lasting paint protection.", 480, "/images/ceramic-coating.jpg", true, "Ceramic Coating", 650.00m },
+                    { new Guid("d92a74b1-38c6-4e15-9f20-7b83a6c502d1"), "Professional exterior wash, wheel cleaning and drying.", 30, "/images/exterior-wash.jpg", true, "Exterior Wash", 30.00m },
+                    { new Guid("e83b65c2-49d7-4f26-a031-8c94b7d613e2"), "Vacuuming, dashboard cleaning and interior surface treatment.", 60, "/images/interior-cleaning.jpg", true, "Interior Cleaning", 50.00m },
+                    { new Guid("f74c56d3-50e8-4037-b142-9da5c8e724f3"), "Complete exterior and interior vehicle cleaning.", 90, "/images/full-car-wash.jpg", true, "Full Car Wash", 75.00m }
                 });
 
             migrationBuilder.InsertData(
@@ -311,9 +306,9 @@ namespace AutoDetailingStudio.Data.Migrations
                 columns: new[] { "Id", "Description", "DiscountPercent", "IsActive", "Name", "Price" },
                 values: new object[,]
                 {
-                    { 1, "Basic car care subscription with a 5% discount on all services.", 5.00m, true, "Basic", 29.99m },
-                    { 2, "Premium car care subscription with a 10% discount on all services.", 10.00m, true, "Premium", 59.99m },
-                    { 3, "VIP car care subscription with a 20% discount on all services.", 20.00m, true, "VIP", 99.99m }
+                    { new Guid("a4c80e71-89b2-4d63-91f5-26e83b7c104d"), "Basic car care subscription with a 5% discount on all services.", 0.05m, true, "Basic", 29.99m },
+                    { new Guid("b7d92f83-36a1-4e52-8c74-19f60a5d238e"), "Premium car care subscription with a 10% discount on all services.", 0.10m, true, "Premium", 59.99m },
+                    { new Guid("c6e14a95-57d3-4f81-a269-38b72c9e406f"), "VIP car care subscription with a 20% discount on all services.", 0.20m, true, "VIP", 99.99m }
                 });
 
             migrationBuilder.InsertData(

@@ -51,7 +51,7 @@ public class AppointmentController : Controller
         IEnumerable<AppointmentGetAllViewModel> appointments = appointmentsDto
             .Select(a => new AppointmentGetAllViewModel
             {
-                Id = a.Id,
+                Id = a.Id.ToString(),
                 CarBrand = a.CarBrand,
                 RegistrationNumber = a.RegistrationNumber,
                 ServiceName = a.ServiceName,
@@ -64,7 +64,7 @@ public class AppointmentController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(Guid id)
     {
         if (User.IsInRole("Admin"))
         {
@@ -101,7 +101,7 @@ public class AppointmentController : Controller
 
 
     [HttpGet]
-    public async Task<IActionResult> Create(int serviceId)
+    public async Task<IActionResult> Create(Guid serviceId)
     {
         if (User.IsInRole("Admin"))
         {
@@ -127,7 +127,7 @@ public class AppointmentController : Controller
 
         AppointmentCreateViewModel model = new()
         {
-            ServiceId = serviceId,
+            ServiceId = serviceId.ToString(),
             ServiceName = service.Name,
             Cars = cars.Select(c => new SelectListItem
             {
@@ -154,13 +154,22 @@ public class AppointmentController : Controller
         {
             return Challenge();
         }
+        if (!Guid.TryParse(model.ServiceId, out Guid serviceId))
+        {
+            return BadRequest();
+        }
+
+        if (!Guid.TryParse(model.CarId, out Guid carId))
+        {
+            ModelState.AddModelError(nameof(model.CarId), CarRequired);
+        }
 
         if (ModelState.IsValid)
         {
             AppointmentCreateDto dto = new()
             {
-                ServiceId = model.ServiceId,
-                CarId = model.CarId!.Value,
+                ServiceId = serviceId,
+                CarId = carId,
                 StartTime = model.StartTime!.Value,
                 Notes = model.Notes
             };
@@ -179,7 +188,7 @@ public class AppointmentController : Controller
         }
 
 
-        var service = await _serviceService.GetByIdAsync(model.ServiceId);
+        var service = await _serviceService.GetByIdAsync(serviceId);
 
         if (service == null)
         {
@@ -202,7 +211,7 @@ public class AppointmentController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Cancel(int id)
+    public async Task<IActionResult> Cancel(Guid id)
     {
         if (User.IsInRole("Admin"))
         {

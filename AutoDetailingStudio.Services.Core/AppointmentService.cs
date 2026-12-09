@@ -41,7 +41,7 @@ public class AppointmentService : IAppointmentService
         return appointments;
     }
 
-    public async Task<AppointmentDetailsDto?> GetByIdAsync(int id, string userId)
+    public async Task<AppointmentDetailsDto?> GetByIdAsync(Guid id, string userId)
     {
         AppointmentDetailsDto? appointment = await _context.Appointments
             .AsNoTracking()
@@ -102,7 +102,7 @@ public class AppointmentService : IAppointmentService
     }
 
 
-    public async Task<bool> CancelAsync(int id, string userId)
+    public async Task<bool> CancelAsync(Guid id, string userId)
     {
         Appointment? appointment = await _context.Appointments
             .FirstOrDefaultAsync(a => a.Id == id && a.UserId == userId);
@@ -148,7 +148,7 @@ public class AppointmentService : IAppointmentService
     }
 
 
-    public async Task<AppointmentDetailsDto?> GetByIdForAdminAsync(int id)
+    public async Task<AppointmentDetailsDto?> GetByIdForAdminAsync(Guid id)
     {
         return await _context.Appointments
             .AsNoTracking()
@@ -166,7 +166,7 @@ public class AppointmentService : IAppointmentService
             .FirstOrDefaultAsync();
     }
 
-    public async Task<bool> ChangeStatusAsync(int id, AppointmentStatus status)
+    public async Task<bool> ChangeStatusAsync(Guid id, AppointmentStatus status)
     {
         Appointment? appointment = await _context.Appointments
             .FirstOrDefaultAsync(a => a.Id == id);
@@ -215,7 +215,7 @@ public class AppointmentService : IAppointmentService
         return true;
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(Guid id)
     {
         Appointment? appointment = await _context.Appointments
             .FirstOrDefaultAsync(a => a.Id == id);

@@ -38,7 +38,7 @@ public class CarService : ICarService
         return cars;
     }
 
-    public async Task<CarDetailsDto?> GetByIdAsync(int id, string userId)
+    public async Task<CarDetailsDto?> GetByIdAsync(Guid id, string userId)
     {
         CarDetailsDto? car = await _context.Cars
             .AsNoTracking()
@@ -88,7 +88,7 @@ public class CarService : ICarService
         return true;
     }
 
-    public async Task<bool> DeleteAsync(int id, string userId)
+    public async Task<bool> DeleteAsync(Guid id, string userId)
     {
         Car? car = await _context.Cars
             .FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);

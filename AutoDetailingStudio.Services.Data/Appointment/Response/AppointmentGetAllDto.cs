@@ -4,7 +4,7 @@ namespace AutoDetailingStudio.Services.Data.Appointment.Response;
 
 public class AppointmentGetAllDto
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     public string CarBrand { get; set; } = null!;
 

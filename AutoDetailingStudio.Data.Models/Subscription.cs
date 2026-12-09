@@ -7,7 +7,7 @@ using static Common.EntityValidation.Subscription;
 
 public class Subscription
 {
-    [Key] public int Id { get; set; }
+    [Key] public Guid Id { get; set; }
 
     [Required]
     [MaxLength(SubscriptionNameMaxLength)]

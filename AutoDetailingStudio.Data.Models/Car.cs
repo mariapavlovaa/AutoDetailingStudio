@@ -9,7 +9,7 @@ using static AutoDetailingStudio.Common.EntityValidation.Car;
 
 public class Car
 {
-    [Key] public int Id { get; set; }
+    [Key] public Guid Id { get; set; }
 
     [Required] public string UserId { get; set; } = null!;
 

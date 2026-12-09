@@ -40,7 +40,7 @@ public class SubscriptionService : ISubscriptionService
 
 
     public async Task<SubscriptionDetailsDto?> GetByIdAsync(
-        int id, bool includeInactive = false)
+        Guid id, bool includeInactive = false)
     {
         return await _context.Subscriptions
             .AsNoTracking()
@@ -94,7 +94,7 @@ public class SubscriptionService : ISubscriptionService
         return true;
     }
 
-    public async Task<bool> DeleteAsync(int id)
+    public async Task<bool> DeleteAsync(Guid id)
     {
         Subscription? subscription =
             await _context.Subscriptions

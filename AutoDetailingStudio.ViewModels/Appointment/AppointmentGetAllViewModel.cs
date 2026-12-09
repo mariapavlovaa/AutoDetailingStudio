@@ -4,7 +4,7 @@ namespace AutoDetailingStudio.ViewModels.Appointment;
 
 public class AppointmentGetAllViewModel
 {
-    public int Id { get; set; }
+    public string Id { get; set; } = null!;
 
     public string CarBrand { get; set; } = null!;
 
