@@ -23,7 +23,7 @@ public class CarService : ICarService
     {
         IEnumerable<CarGetAllDto> cars = await _context.Cars
             .AsNoTracking()
-            .Where(c => c.UserId == userId)
+            .Where(c => c.UserId == userId&&!c.IsDeleted)
             .OrderBy(c => c.Brand)
             .ThenBy(c => c.RegistrationNumber)
             .Select(c => new CarGetAllDto
@@ -43,7 +43,7 @@ public class CarService : ICarService
     {
         CarDetailsDto? car = await _context.Cars
             .AsNoTracking()
-            .Where(c => c.Id == id && c.UserId == userId)
+            .Where(c => c.Id == id && c.UserId == userId&&!c.IsDeleted)
             .Select(c => new CarDetailsDto
             {
                 Id = c.Id,
@@ -73,7 +73,7 @@ public class CarService : ICarService
     public async Task<bool> EditAsync(CarEditDto model, string userId)
     {
         Car? car = await _context.Cars
-            .FirstOrDefaultAsync(c => c.Id == model.Id && c.UserId == userId);
+            .FirstOrDefaultAsync(c => c.Id == model.Id && c.UserId == userId&&!c.IsDeleted);
 
         if (car == null)
         {
@@ -94,15 +94,15 @@ public class CarService : ICarService
         Car? car = await _context.Cars
             .Include(c=>c.Appointments)
             .FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);
-        if (car == null||car.Appointments.Any(a=>
+        if (car == null||car.IsDeleted||car.Appointments.Any(a=>
                 a.Status==AppointmentStatus.Pending||
                 a.Status==AppointmentStatus.Confirmed||
                 a.Status==AppointmentStatus.InProgress))
         {
             return false;
         }
-        
-        _context.Cars.Remove(car);
+
+        car.IsDeleted = true;
         await _context.SaveChangesAsync();
 
         return true;

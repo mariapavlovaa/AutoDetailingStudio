@@ -64,7 +64,7 @@ public class AppointmentService : IAppointmentService
     public async Task<bool> CreateAsync(AppointmentCreateDto model, string userId)
     {
         bool carExists = await _context.Cars
-            .AnyAsync(c => c.Id == model.CarId && c.UserId == userId);
+            .AnyAsync(c => c.Id == model.CarId && c.UserId == userId&&!c.IsDeleted);
 
         if (!carExists)
         {
