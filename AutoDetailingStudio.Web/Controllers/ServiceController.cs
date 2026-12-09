@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AutoDetailingStudio.Web.Controllers;
 
-public class ServiceController : Controller
+public class ServiceController :BaseController
 {
     private readonly IServiceService _service;
 
@@ -16,6 +16,7 @@ public class ServiceController : Controller
         _service = service;
     }
 
+    [AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> Index()
     {
@@ -31,6 +32,7 @@ public class ServiceController : Controller
         return View(models);
     }
 
+    [AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> Details(Guid id)
     {

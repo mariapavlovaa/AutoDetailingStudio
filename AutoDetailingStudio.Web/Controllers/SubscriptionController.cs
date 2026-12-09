@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace AutoDetailingStudio.Web.Controllers;
 
-public class SubscriptionController : Controller
+public class SubscriptionController :BaseController
 {
     private readonly ISubscriptionService _subscriptionService;
 
@@ -17,12 +17,11 @@ public class SubscriptionController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
-        bool isAdmin = User.IsInRole("Admin");
-
         IEnumerable<SubscriptionGetAllDto> subscriptions =
-            await _subscriptionService.GetAllAsync(isAdmin);
+            await _subscriptionService.GetAllAsync(IsAdmin);
 
         IEnumerable<SubscriptionAllViewModel> model = subscriptions
             .Select(s => new SubscriptionAllViewModel
@@ -37,6 +36,7 @@ public class SubscriptionController : Controller
     }
 
     [HttpGet]
+    [AllowAnonymous]
     public async Task<IActionResult> Details(Guid id)
     {
         SubscriptionDetailsDto? subscription =

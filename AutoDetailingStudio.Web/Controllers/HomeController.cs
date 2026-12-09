@@ -3,14 +3,15 @@ using AutoDetailingStudio.Common;
 using AutoDetailingStudio.Data;
 using AutoDetailingStudio.ViewModels;
 using AutoDetailingStudio.ViewModels.Service;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace AutoDetailingStudio.Web.Controllers;
-
 using static ApplicationConstants;
 
-public class HomeController : Controller
+[AllowAnonymous]
+public class HomeController :BaseController
 {
     private readonly ILogger<HomeController> _logger;
     private readonly ApplicationDbContext _context;

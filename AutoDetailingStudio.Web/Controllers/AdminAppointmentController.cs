@@ -4,13 +4,13 @@ using AutoDetailingStudio.Services.Data.Appointment.Response;
 using AutoDetailingStudio.ViewModels.Appointment;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-
+using static AutoDetailingStudio.Common.ErrorMessages.AdminAppointment;
 namespace AutoDetailingStudio.Web.Controllers;
 
-using static AutoDetailingStudio.Common.ErrorMessages.AdminAppointment;
+
 
 [Authorize(Roles = "Admin")]
-public class AdminAppointmentController : Controller
+public class AdminAppointmentController : BaseController
 {
     private readonly IAppointmentService _appointmentService;
 

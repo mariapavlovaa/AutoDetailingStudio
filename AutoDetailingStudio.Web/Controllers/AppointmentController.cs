@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using AutoDetailingStudio.Services.Core.Contracts;
 using AutoDetailingStudio.Services.Data.Appointment.Request;
 using AutoDetailingStudio.Services.Data.Appointment.Response;
@@ -8,13 +7,13 @@ using AutoDetailingStudio.ViewModels.Appointment;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-
+using static AutoDetailingStudio.Common.ErrorMessages.Appointment;
 namespace AutoDetailingStudio.Web.Controllers;
 
-using static AutoDetailingStudio.Common.ErrorMessages.Appointment;
+
 
 [Authorize]
-public class AppointmentController : Controller
+public class AppointmentController : BaseController
 {
     private readonly IAppointmentService _appointmentService;
     private readonly IServiceService _serviceService;
@@ -33,12 +32,12 @@ public class AppointmentController : Controller
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        string? userId = GetUserId;
 
         if (string.IsNullOrEmpty(userId))
         {
@@ -66,12 +65,12 @@ public class AppointmentController : Controller
     [HttpGet]
     public async Task<IActionResult> Details(Guid id)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        string? userId = GetUserId;
 
         if (string.IsNullOrEmpty(userId))
         {
@@ -103,12 +102,12 @@ public class AppointmentController : Controller
     [HttpGet]
     public async Task<IActionResult> Create(Guid serviceId)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        string? userId = GetUserId;
 
         if (string.IsNullOrEmpty(userId))
         {
@@ -143,12 +142,12 @@ public class AppointmentController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(AppointmentCreateViewModel model)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        string? userId =GetUserId;
 
         if (string.IsNullOrEmpty(userId))
         {
@@ -158,6 +157,7 @@ public class AppointmentController : Controller
         {
             return BadRequest();
         }
+        
 
         if (!Guid.TryParse(model.CarId, out Guid carId))
         {
@@ -213,12 +213,12 @@ public class AppointmentController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Cancel(Guid id)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        string? userId = GetUserId;
 
         if (string.IsNullOrEmpty(userId))
         {

@@ -1,40 +1,34 @@
-using AutoDetailingStudio.Data.Models;
 using AutoDetailingStudio.Services.Core.Contracts;
 using AutoDetailingStudio.Services.Data.Car.Request;
 using AutoDetailingStudio.Services.Data.Car.Response;
 using AutoDetailingStudio.ViewModels.Car;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using static AutoDetailingStudio.Common.ErrorMessages.Car;
 
 namespace AutoDetailingStudio.Web.Controllers;
 
 [Authorize]
-public class CarController : Controller
+public class CarController :BaseController
 {
     private readonly ICarService _carService;
-    private readonly UserManager<User> _userManager;
 
-    public CarController(
-        ICarService carService,
-        UserManager<User> userManager)
+    public CarController(ICarService carService)
     {
         _carService = carService;
-        _userManager = userManager;
     }
 
     [HttpGet]
     public async Task<IActionResult> Index()
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = _userManager.GetUserId(User);
+        string? userId =GetUserId;
 
-        if (userId == null)
+        if (string.IsNullOrEmpty(userId))
         {
             return Challenge();
         }
@@ -57,14 +51,14 @@ public class CarController : Controller
     [HttpGet]
     public async Task<IActionResult> Details(Guid id)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = _userManager.GetUserId(User);
+        string? userId = GetUserId;
 
-        if (userId == null)
+        if (string.IsNullOrEmpty(userId))
         {
             return Challenge();
         }
@@ -91,7 +85,7 @@ public class CarController : Controller
     [HttpGet]
     public IActionResult Create()
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
@@ -103,7 +97,7 @@ public class CarController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CarCreateViewModel model)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
@@ -113,9 +107,9 @@ public class CarController : Controller
             return View(model);
         }
 
-        string? userId = _userManager.GetUserId(User);
+        string? userId = GetUserId;
 
-        if (userId == null)
+        if (string.IsNullOrEmpty(userId))
         {
             return Challenge();
         }
@@ -135,14 +129,14 @@ public class CarController : Controller
     [HttpGet]
     public async Task<IActionResult> Edit(Guid id)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = _userManager.GetUserId(User);
+        string? userId = GetUserId;
 
-        if (userId == null)
+        if (string.IsNullOrEmpty(userId))
         {
             return Challenge();
         }
@@ -169,7 +163,7 @@ public class CarController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(Guid id, CarEditViewModel model)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
@@ -184,9 +178,9 @@ public class CarController : Controller
             return View(model);
         }
 
-        string? userId = _userManager.GetUserId(User);
+        string? userId = GetUserId;
 
-        if (userId == null)
+        if (string.IsNullOrEmpty(userId))
         {
             return Challenge();
         }
@@ -214,14 +208,14 @@ public class CarController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(Guid id)
     {
-        if (User.IsInRole("Admin"))
+        if (IsAdmin)
         {
             return Forbid();
         }
 
-        string? userId = _userManager.GetUserId(User);
+        string? userId = GetUserId;
 
-        if (userId == null)
+        if (string.IsNullOrEmpty(userId))
         {
             return Challenge();
         }
