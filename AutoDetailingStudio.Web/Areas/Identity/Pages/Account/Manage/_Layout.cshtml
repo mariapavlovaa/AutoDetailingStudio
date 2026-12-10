@@ -1,0 +1,55 @@
+﻿@{
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<section class="account-page">
+
+    <div class="page-header">
+
+        <div class="membership-icon">
+            <i class="bi bi-person-circle"></i>
+        </div>
+
+        <span class="page-eyebrow">
+            Your Personal Space
+        </span>
+
+        <h1>My <span>Account</span></h1>
+
+        <p>Manage your personal information and account settings.</p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <aside class="col-12 col-md-4 col-lg-3">
+
+            <div class="account-sidebar">
+
+                <h2 class="account-sidebar-title">
+                    Account Settings
+                </h2>
+
+                <partial name="_ManageNav"/>
+
+            </div>
+
+        </aside>
+
+        <div class="col-12 col-md-8 col-lg-9">
+
+            <div class="form-card account-content">
+
+                @RenderBody()
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

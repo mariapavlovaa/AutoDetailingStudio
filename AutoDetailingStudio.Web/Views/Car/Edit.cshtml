@@ -2,83 +2,108 @@
 @model AutoDetailingStudio.ViewModels.Car.CarEditViewModel
 
 @{
-    ViewData["Title"] = "Edit Car";
+    ViewData["Title"] = "Edit Vehicle";
 }
 
-<section class="container py-5">
+<section class="form-page">
 
-    <div class="card border-0 shadow-sm mx-auto"
-         style="max-width: 650px; background: #f8f5ef; border-radius: 16px;">
+    <a asp-controller="Car"
+       asp-action="Details"
+       asp-route-id="@Model.Id"
+       class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Vehicle
+    </a>
 
-        <div class="card-body p-4 p-md-5">
+    <div class="page-header">
 
-            <h1 class="fw-bold mb-2">Edit Car</h1>
+        <span class="page-eyebrow">Your Personal Garage</span>
 
-            <p class="text-muted mb-4">
-                Update your vehicle information.
-            </p>
+        <h1>Edit <span>Vehicle</span></h1>
 
-            <form asp-controller="Car"
-                  asp-action="Edit"
-                  asp-route-id="@Model.Id"
-                  method="post">
+        <p>Update your vehicle information and keep your garage up to date.</p>
 
-                @Html.AntiForgeryToken()
+    </div>
 
-                <input asp-for="Id" type="hidden"/>
+    <div class="form-card">
 
-                <div asp-validation-summary="ModelOnly"
-                     class="text-danger mb-3"></div>
+        <form asp-controller="Car"
+              asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post">
 
-                <div class="mb-3">
-                    <label asp-for="Brand" class="form-label">Brand</label>
-                    <input asp-for="Brand"
-                           class="form-control"/>
-                    <span asp-validation-for="Brand"
-                          class="text-danger"></span>
-                </div>
+            <input asp-for="Id" type="hidden"/>
 
-                <div class="mb-3">
-                    <label asp-for="RegistrationNumber" class="form-label">
-                        Registration Number
-                    </label>
-                    <input asp-for="RegistrationNumber"
-                           class="form-control"/>
-                    <span asp-validation-for="RegistrationNumber"
-                          class="text-danger"></span>
-                </div>
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
 
-                <div class="mb-4">
-                    <label asp-for="VehicleType" class="form-label">
-                        Vehicle Type
-                    </label>
+            <div class="mb-4">
 
-                    <select asp-for="VehicleType"
-                            asp-items="Html.GetEnumSelectList<VehicleType>()"
-                            class="form-select">
-                        <option value="">-- Select vehicle type --</option>
-                    </select>
+                <label asp-for="Brand" class="form-label">
+                    Vehicle Brand
+                </label>
 
-                    <span asp-validation-for="VehicleType"
-                          class="text-danger"></span>
-                </div>
+                <input asp-for="Brand"
+                       class="form-control"
+                       placeholder="e.g. BMW"/>
 
-                <div class="d-flex gap-3 mt-4">
-                    <button type="submit" class="btn btn-dark px-4">
-                        Save Changes
-                    </button>
+                <span asp-validation-for="Brand"
+                      class="text-danger"></span>
 
-                    <a asp-controller="Car"
-                       asp-action="Details"
-                       asp-route-id="@Model.Id"
-                       class="btn btn-outline-secondary px-4">
-                        Cancel
-                    </a>
-                </div>
+            </div>
 
-            </form>
+            <div class="mb-4">
 
-        </div>
+                <label asp-for="RegistrationNumber" class="form-label">
+                    Registration Number
+                </label>
+
+                <input asp-for="RegistrationNumber"
+                       class="form-control"
+                       placeholder="e.g. CA1234AB"/>
+
+                <span asp-validation-for="RegistrationNumber"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label asp-for="VehicleType" class="form-label">
+                    Vehicle Type
+                </label>
+
+                <select asp-for="VehicleType"
+                        asp-items="Html.GetEnumSelectList<VehicleType>()"
+                        class="form-select">
+
+                    <option value="">-- Select vehicle type --</option>
+
+                </select>
+
+                <span asp-validation-for="VehicleType"
+                      class="text-danger"></span>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check-lg"></i>
+                    Save Changes
+                </button>
+
+                <a asp-controller="Car"
+                   asp-action="Details"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-outline-light">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
     </div>
 
 </section>

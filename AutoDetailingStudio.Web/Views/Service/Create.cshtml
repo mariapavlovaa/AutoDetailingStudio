@@ -1,55 +1,91 @@
-
 @model AutoDetailingStudio.ViewModels.Service.ServiceCreateViewModel
 
 @{
     ViewData["Title"] = "Create Service";
 }
 
-<div class="service-create">
-    <h2>Create New Service</h2>
-    <div class="create-divider"></div>
+<section class="form-page">
 
-    <form asp-action="Create" method="post">
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <a asp-action="Index" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to Services
+    </a>
 
-        <div class="mb-3">
-            <label asp-for="Name" class="form-label"></label>
-            <input asp-for="Name" class="form-control"/>
-            <span asp-validation-for="Name" class="text-danger"></span>
-        </div>
+    <div class="page-header">
+        <span class="page-eyebrow">Service Management</span>
+        <h1>Create <span>Service</span></h1>
+        <p>Add a new service to your detailing studio.</p>
+    </div>
 
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label"></label>
-            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
-        </div>
+    <div class="form-card">
 
-        <div class="row">
-            <div class="col-md-6 mb-3">
-                <label asp-for="Price" class="form-label"></label>
-                <input asp-for="Price" class="form-control"/>
-                <span asp-validation-for="Price" class="text-danger"></span>
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-4">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control"/>
+                <span asp-validation-for="Name"
+                      class="text-danger"></span>
             </div>
 
-            <div class="col-md-6 mb-3">
-                <label asp-for="DurationMinutes" class="form-label"></label>
-                <input asp-for="DurationMinutes" class="form-control"/>
-                <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+            <div class="mb-4">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="4"></textarea>
+                <span asp-validation-for="Description"
+                      class="text-danger"></span>
             </div>
-        </div>
 
-        <div class="mb-3">
-            <label asp-for="ImageUrl" class="form-label"></label>
-            <input asp-for="ImageUrl" class="form-control"/>
-            <span asp-validation-for="ImageUrl" class="text-danger"></span>
-        </div>
+            <div class="row g-3 mb-4">
 
-        <div class="d-flex gap-3 mt-4">
-            <button type="submit" class="btn btn-create">Create Service</button>
-            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
-        </div>
-    </form>
-</div>
+                <div class="col-md-6">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price" class="form-control"/>
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="DurationMinutes"
+                           class="form-label"></label>
+                    <input asp-for="DurationMinutes"
+                           class="form-control"/>
+                    <span asp-validation-for="DurationMinutes"
+                          class="text-danger"></span>
+                </div>
+
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ImageUrl" class="form-label"></label>
+                <input asp-for="ImageUrl" class="form-control"/>
+                <span asp-validation-for="ImageUrl"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-plus-lg"></i>
+                    Create Service
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-light">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial"/>
